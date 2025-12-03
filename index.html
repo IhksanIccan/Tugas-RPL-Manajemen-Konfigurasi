@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kasir</title>
+    <style>
+        /* --- CSS (Gaya Tampilan) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box; /* Agar padding tidak melebarkan input */
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff; /* Warna Biru */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #333;
+            min-height: 20px;
+        }
+
+        /* Warna khusus untuk error */
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Kalkulator Kasir</h2>
+        
+        <input type="number" id="totalBelanja" placeholder="Masukkan Total Belanja (Rp)">
+        
+        <button onclick="hitungDiskon()">Hitung Diskon</button>
+
+        <div id="hasil" class="result-box">Hasil muncul di sini...</div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT (Logika Program) ---
+        // Ini adalah terjemahan langsung dari kode Java kamu ke JavaScript
+
+        function hitungDiskon() {
+            // 1. Ambil nilai dari input HTML
+            let inputElement = document.getElementById("totalBelanja");
+            let hasilElement = document.getElementById("hasil");
+            
+            // Konversi teks input menjadi angka integer
+            let totalBelanja = parseInt(inputElement.value);
+
+            // Cek jika input kosong
+            if (isNaN(totalBelanja)) {
+                hasilElement.innerText = "Mohon masukkan angka terlebih dahulu.";
+                hasilElement.className = "result-box"; // Reset warna
+                return;
+            }
+
+            // --- MULAI LOGIKA UTAMA (Sama persis dengan Java) ---
+
+            // Path 1: Validasi Input (Error)
+            if (totalBelanja < 0) {
+                hasilElement.innerText = "Error: Total belanja tidak boleh negatif";
+                hasilElement.className = "result-box error"; // Tambah warna merah
+            }
+            
+            // Path 2: Diskon Besar (20%)
+            else if (totalBelanja > 500000) {
+                let diskon = totalBelanja * 0.2;
+                let bayar = totalBelanja - diskon;
+                // Math.floor digunakan agar hasilnya bulat seperti int di Java
+                hasilElement.innerText = "Dapat Diskon 20%. Bayar: " + Math.floor(bayar);
+                hasilElement.className = "result-box";
+            }
+            
+            // Path 3: Diskon Kecil (10%)
+            else if (totalBelanja > 100000) {
+                let diskon = totalBelanja * 0.1;
+                let bayar = totalBelanja - diskon;
+                hasilElement.innerText = "Dapat Diskon 10%. Bayar: " + Math.floor(bayar);
+                hasilElement.className = "result-box";
+            }
+            
+            // Path 4: Tanpa Diskon
+            else {
+                hasilElement.innerText = "Tidak Ada Diskon. Bayar: " + totalBelanja;
+                hasilElement.className = "result-box";
+            }
+        }
+    </script>
+
+</body>
+</html>
